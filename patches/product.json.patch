@@ -1,0 +1,18 @@
+--- a/product.json
++++ b/product.json
+@@ -1,10 +1,10 @@
+ {
+-	"nameShort": "Code",
+-	"nameLong": "Visual Studio Code",
+-	"applicationName": "code",
++	"nameShort": "BlondE",
++	"nameLong": "BlondE IDE",
++	"applicationName": "blonde-ide",
+ 	"dataFolderName": ".vscode",
+-	"win32MutexName": "vscode",
+-	"licenseName": "MIT",
++	"win32MutexName": "blonde-ide",
++	"licenseName": "MIT (Based on VS Code)",
+ 	"licenseUrl": "https://github.com/microsoft/vscode/blob/main/LICENSE.txt",
+-	"serverApplicationName": "code-server",
++	"serverApplicationName": "blonde-server",

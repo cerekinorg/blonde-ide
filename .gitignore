@@ -1,0 +1,38 @@
+# BlondE IDE gitignore
+
+# VS Code fork
+vscode/
+!vscode/.gitkeep
+
+# Node modules
+node_modules/
+extensions/*/node_modules/
+
+# Build outputs
+out/
+dist/
+*.vsix
+extensions/*/out/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Environment
+.env
+.env.local

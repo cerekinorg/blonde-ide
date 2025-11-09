@@ -1,0 +1,207 @@
+{
+  "name": "blonde-ai",
+  "displayName": "BlondE AI",
+  "description": "Built-in AI assistant for BlondE IDE",
+  "version": "0.1.0",
+  "publisher": "cerekin",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Machine Learning"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "blonde-ai",
+          "title": "BlondE AI",
+          "icon": "resources/blonde-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "blonde-ai": [
+        {
+          "id": "blonde.chatView",
+          "name": "AI Chat",
+          "type": "webview"
+        },
+        {
+          "id": "blonde.agenticView",
+          "name": "Agentic Tasks"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "blonde.openChat",
+        "title": "BlondE: Open AI Chat",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "blonde.inlineEdit",
+        "title": "BlondE: Inline AI Edit",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "blonde.explainCode",
+        "title": "BlondE: Explain Code"
+      },
+      {
+        "command": "blonde.fixCode",
+        "title": "BlondE: Fix Code"
+      },
+      {
+        "command": "blonde.refactorCode",
+        "title": "BlondE: Refactor Code"
+      },
+      {
+        "command": "blonde.startAgenticTask",
+        "title": "BlondE: Start Agentic Task"
+      },
+      {
+        "command": "blonde.configureOpenAI",
+        "title": "BlondE: Configure OpenAI Key"
+      },
+      {
+        "command": "blonde.configureAnthropic",
+        "title": "BlondE: Configure Anthropic Key"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "blonde.openChat",
+        "key": "ctrl+shift+b",
+        "mac": "cmd+shift+b"
+      },
+      {
+        "command": "blonde.inlineEdit",
+        "key": "ctrl+k",
+        "mac": "cmd+k",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "blonde.explainCode",
+        "key": "ctrl+alt+/",
+        "mac": "cmd+alt+/",
+        "when": "editorHasSelection"
+      },
+      {
+        "command": "blonde.fixCode",
+        "key": "ctrl+alt+f",
+        "mac": "cmd+alt+f",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "blonde.refactorCode",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r",
+        "when": "editorHasSelection"
+      },
+      {
+        "command": "blonde.startAgenticTask",
+        "key": "ctrl+alt+a",
+        "mac": "cmd+alt+a"
+      }
+    ],
+    "configuration": {
+      "title": "BlondE AI",
+      "properties": {
+        "blonde.ai.model": {
+          "type": "string",
+          "default": "gpt-4",
+          "description": "AI model to use",
+          "enum": [
+            "gpt-4",
+            "gpt-3.5-turbo",
+            "claude-3-opus",
+            "claude-3-sonnet",
+            "codellama",
+            "mistral"
+          ]
+        },
+        "blonde.ai.provider": {
+          "type": "string",
+          "default": "openai",
+          "description": "AI provider",
+          "enum": [
+            "openai",
+            "anthropic",
+            "ollama",
+            "openrouter"
+          ]
+        },
+        "blonde.ai.offline": {
+          "type": "boolean",
+          "default": false,
+          "description": "Use offline models (Ollama)"
+        },
+        "blonde.ai.autoComplete": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable AI autocomplete"
+        },
+        "blonde.server.host": {
+          "type": "string",
+          "default": "localhost",
+          "description": "BlondE server host"
+        },
+        "blonde.server.port": {
+          "type": "number",
+          "default": 9669,
+          "description": "BlondE server port"
+        },
+        "blonde.server.autoStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically start BlondE server"
+        },
+        "blonde.ui.chatPanel": {
+          "type": "string",
+          "default": "sidebar",
+          "description": "Chat panel location",
+          "enum": [
+            "sidebar",
+            "panel"
+          ]
+        },
+        "blonde.agentic.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable agentic mode"
+        },
+        "blonde.agentic.confirmBeforeExecute": {
+          "type": "boolean",
+          "default": true,
+          "description": "Confirm before executing agentic tasks"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.85.0",
+    "@types/ws": "^8.18.1",
+    "@typescript-eslint/eslint-plugin": "^6.x",
+    "@typescript-eslint/parser": "^6.x",
+    "eslint": "^8.x",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "ws": "^8.16.0"
+  }
+}

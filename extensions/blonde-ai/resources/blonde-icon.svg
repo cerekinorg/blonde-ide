@@ -1,0 +1,9 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Brain/AI Icon for BlondE -->
+  <path d="M12 2C10.9 2 10 2.9 10 4C10 4.7 10.4 5.4 11 5.7V7C9.3 7 8 8.3 8 10V11.3C7.4 11.6 7 12.3 7 13C7 13.7 7.4 14.4 8 14.7V16C8 17.7 9.3 19 11 19H13C14.7 19 16 17.7 16 16V14.7C16.6 14.4 17 13.7 17 13C17 12.3 16.6 11.6 16 11.3V10C16 8.3 14.7 7 13 7V5.7C13.6 5.4 14 4.7 14 4C14 2.9 13.1 2 12 2Z" fill="currentColor" opacity="0.9"/>
+  <circle cx="10" cy="10" r="1" fill="currentColor"/>
+  <circle cx="14" cy="10" r="1" fill="currentColor"/>
+  <path d="M12 14C11.4 14 11 13.6 11 13H13C13 13.6 12.6 14 12 14Z" fill="currentColor"/>
+  <!-- Lightning bolt for AI power -->
+  <path d="M18 8L16 12H18L16 16L20 11H18L20 8H18Z" fill="#FFD700" opacity="0.8"/>
+</svg>
